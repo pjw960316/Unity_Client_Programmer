@@ -44,7 +44,35 @@ XmlDataManager.Instance.SerializeXmlData(myCharacterData);
 
 <br><br>
 
-## :sparkles: 저장 시점과 범위, 데이터 유실을 판단하기
+## :fireworks: Deserialize는 게임 로드 과정이 존재하므로 큰 문제가 없다. <br> 하지만 Serialize의 경우는 고민해 볼 문제가 많다. <br> 아래의 여러 고민들을 공부해 보자.
+
+<br>
+
+## :fire::one: 2026년에도 XML은 여전히 파일 전체 갱신 방식이다. <br> 부분 갱신을 해도 결국 전체를 갱신해야 한다.
+
+#### :white_check_mark: 경험
+
+- 이제는 엄청난 수준의 파일처리 방식이 있지 않을까? -> 있겠지만 여전히 근간은 같다.
+- 부분 갱신을 할 수 있지 않을까?
+- element가 1,000개인데 1개의 element를 바꿨다고 하자. <br> 전체를 갱신하는 게 낭비아닌가?
+
+<br>
+
+#### :white_check_mark: XML은 여전히 컴공 기본 과목인 '파일처리' 수업에서 크게 벗어나지 않았다.
+
+> 일반적인 XML 저장 방식에서는 캐릭터 레벨 하나만 바꿔도 XML 문서 전체를 다시 씁니다.
+
+> Xml is not a fixed-width record format. It is very hard (read: don't bother) to edit the internals without re-writing it. In most sensible use-cases of xml this is fine and expected. If this is a problem, consider an alternative storage mechanism (a database leaps to mind), and simply import/export xml when needed.
+  - 2010년의 스택오버플로우 글이지만, 여전히 유효하다.
+
+- Element라는 것은 XML을 해석하는 과정에서 부여되는 논리적인 구조일 뿐, <br> 실제 파일에 독립적인 저장 공간을 가지고 있는 것은 아니다. 
+  - 그러니까 파일의 일부를 바꾸면 뒤에 전체가 밀릴 수도 있는 것.
+  - 대학 다닐 때 '파일처리' 과제에서 경험했다.
+   - xml 대단해 보여도 결국 메모장에 복붙하면 글자 쫘악 쓴 거니까. 중간에 글자 하나만 1->2로 길이 바뀌어도 쭉 밀리는 건 불변의 진리지. 
+ - 파일의 특정 위치에 일부 바이트만 쓰는 방식도 가능하다. 
+   - 다만 XML 값이 500에서 1000으로 바뀌면 길이가 늘어나므로 뒤쪽 내용까지 처리해야 한다. 
+   - 일반적인 XML 직렬화가 변경된 필드의 바이트 위치를 찾아 부분 갱신해 주는 것은 아니다. 
+   - :airplane: [파일 위치 지정](https://learn.microsoft.com/en-us/dotnet/api/system.io.filestream.seek?view=net-10.0)
 
 #### :white_check_mark: 저장 시점은 성능 비용과 허용할 유실량을 함께 판단한다
 
@@ -63,11 +91,9 @@ XmlDataManager.Instance.SerializeXmlData(myCharacterData);
 <br>
 
 #### :white_check_mark: XML 값의 부분 수정과 파일의 부분 쓰기는 구분한다
-
-- 메모리에서 물 보상 날짜 하나만 바꾸는 것과, 파일에서 그 날짜에 해당하는 바이트만 쓰는 것은 다른 작업이다.
-- 현재 SerializeXmlData()는 전달받은 객체의 XML 저장 대상 전체를 직렬화하고 해당 파일을 덮어쓴다. MyCharacterData를 전달하면 물 기록만 바뀌어도 같은 파일의 다른 저장 대상 데이터까지 다시 기록한다. :airplane: [StreamWriter의 덮어쓰기 동작](https://learn.microsoft.com/en-us/dotnet/api/system.io.streamwriter.-ctor?view=net-10.0#system-io-streamwriter-ctor(system-string))
+- ![alt text](../captures/xml_serialize.png)
 - XML 문서의 특정 노드만 수정해도 일반적인 문서 저장에서는 문서 전체를 다시 기록한다. :airplane: [XDocument.Save](https://learn.microsoft.com/en-us/dotnet/api/system.xml.linq.xdocument.save?view=net-10.0)
-- 파일의 특정 위치에 일부 바이트만 쓰는 방식도 가능하다. 다만 XML 값이 500에서 1000으로 바뀌면 길이가 늘어나므로 뒤쪽 내용까지 처리해야 한다. 일반적인 XML 직렬화가 변경된 필드의 바이트 위치를 찾아 부분 갱신해 주는 것은 아니다. :airplane: [파일 위치 지정](https://learn.microsoft.com/en-us/dotnet/api/system.io.filestream.seek?view=net-10.0)
+
 - 둘 다 I/O라는 이유로 시간이 같아지지는 않는다. 파일 열기·닫기 비용 외에 직렬화 작업량과 읽고 쓰는 양도 영향을 준다. 작은 파일에서는 차이가 작을 수 있고, 큰 파일에서는 전체 재작성 비용이 커질 수 있으므로 실제 기기에서 측정한다.
 - 파일이 커지고 기능마다 저장 빈도가 달라지면 기능별·기간별 파일 분리를 검토할 수 있다. Data 클래스를 나누는 것만으로 저장 파일까지 자동으로 나뉘지는 않는다.
 
