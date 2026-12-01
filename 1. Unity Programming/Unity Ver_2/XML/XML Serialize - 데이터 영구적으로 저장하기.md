@@ -74,6 +74,26 @@ XmlDataManager.Instance.SerializeXmlData(myCharacterData);
 > Xml is not a fixed-width record format. It is very hard (read: don't bother) to edit the internals without re-writing it. In most sensible use-cases of xml this is fine and expected. If this is a problem, consider an alternative storage mechanism (a database leaps to mind), and simply import/export xml when needed.
   - 2010년의 스택오버플로우 글이지만, 여전히 유효하다.
 
+<br><br>
+
+## :fire::two: 잦은 Serialize()의 위험성
+
+- I/O저장(느린 편) 때문에 그 프레임에 해야 할 일을 제시간에 끝내지 못했을 때, <br> 게임에서는 **렉**이 걸린다.
+> 캐릭터 레벨이 9 → 10이 됐다고 해보겠습니다. 
+> 메모리에서는 정수 하나를 바꾸면 끝입니다. 그런데 그 직후 캐릭터 데이터 전체를 XML 파일로 저장하면 두 가지 일이 더 생깁니다.
+> CPU가 객체를 읽어 XML 텍스트로 변환합니다. 
+> 문서 전체를 직렬화한다면 레벨뿐 아니라 함께 저장하는 루틴 기록과 낮잠 기록도 읽어서 태그와 값으로 표현합니다.
+> 그 결과를 파일에 씁니다. Unity 메인 스레드에서 동기적으로 저장하면, 
+> 저장 호출이 끝날 때까지 그 스레드는 다음 게임 작업으로 넘어갈 수 없습니다.
+
+<br><br>
+
+## :fire::three: DirtyFlag 방식을 통해, Serialize의 호출 횟수를 줄인다.
+
+- 행동 하나 안에서 모으기. 출금 버튼을 한 번 눌렀을 때 물과 낮잠을 모두 갱신하고, XML 저장에 성공한 뒤 화면에 출금 결과를 표시합니다. 플레이어가 완료로 보는 시점에는 두 값이 함께 저장돼 있습니다.
+- 여러 행동을 시간상 모으기. 레벨업할 때마다 화면에는 바로 표시하고, XML은 30초마다 저장한다고 가정합니다. 파일 쓰기는 줄지만, 직전 저장 이후에 플레이어가 이미 본 레벨업이 재실행 후 사라질 수 있습니다.
+게임에서 크리티컬하다고 느끼신 지점은 두 번째 경우입니다. 특히 기록 한 줄이 사라지는 것보다, 플레이어가 이미 끝났다고 믿은 행동이 되돌아오는 것이 더 큰 문제가 될 수 있습니다
+
 #### :white_check_mark: 저장 시점은 성능 비용과 허용할 유실량을 함께 판단한다
 
 - 자주 저장한다고 반드시 체감 성능이 떨어지는 것은 아니다. 직렬화할 데이터의 양, 파일 크기, 호출 빈도, 실제 기기에서 저장에 걸리는 시간을 함께 확인한다.
