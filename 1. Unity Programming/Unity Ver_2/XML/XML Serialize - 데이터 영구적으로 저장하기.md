@@ -48,7 +48,7 @@ XmlDataManager.Instance.SerializeXmlData(myCharacterData);
 
 <br>
 
-## :fire::one: 2026년에도 XML은 여전히 파일 전체 갱신 방식이다. <br> 부분 갱신을 해도 결국 전체를 갱신해야 한다.
+## :fire::one: 2026년에도 XML 문서를 통째로 Serialize하면 <br> 요소 하나만 바꿔도 파일 전체를 다시 쓴다.
 
 #### :white_check_mark: 경험
 
@@ -62,21 +62,24 @@ XmlDataManager.Instance.SerializeXmlData(myCharacterData);
 
 > 일반적인 XML 저장 방식에서는 캐릭터 레벨 하나만 바꿔도 XML 문서 전체를 다시 씁니다.
 
+![메모리에서 요소 하나를 바꾼 뒤 XML 파일 전체를 다시 기록하는 과정](../captures/xml_serialize.png)
+
 - Element라는 것은 XML을 해석하는 과정에서 부여되는 논리적인 구조일 뿐, <br> 실제 파일에 독립적인 저장 공간을 가지고 있는 것은 아니다. 
   - 그러니까 파일의 일부를 바꾸면 뒤에 전체가 밀릴 수도 있는 것.
   - 대학 다닐 때 '파일처리' 과제에서 경험했다.
-   - xml 대단해 보여도 결국 메모장에 복붙하면 글자 쫘악 쓴 거니까. 중간에 글자 하나만 1->2로 길이 바뀌어도 쭉 밀리는 건 불변의 진리지. 
+   - xml 대단해 보여도 결국 메모장에 복붙하면 글자 쫘악 쓴 거니까. 중간에 숫자가 9에서 10으로 한 자리 늘면 쭉 밀리는 건 불변의 진리지.
  - 파일의 특정 위치에 일부 바이트만 쓰는 방식도 가능하다. 
    - 다만 XML 값이 500에서 1000으로 바뀌면 길이가 늘어나므로 뒤쪽 내용까지 처리해야 한다. 
    - 일반적인 XML 직렬화가 변경된 필드의 바이트 위치를 찾아 부분 갱신해 주는 것은 아니다. 
    - :airplane: [파일 위치 지정](https://learn.microsoft.com/en-us/dotnet/api/system.io.filestream.seek?view=net-10.0)
+   - :airplane: [XDocument.Save](https://learn.microsoft.com/en-us/dotnet/api/system.xml.linq.xdocument.save?view=net-10.0)
 
 > Xml is not a fixed-width record format. It is very hard (read: don't bother) to edit the internals without re-writing it. In most sensible use-cases of xml this is fine and expected. If this is a problem, consider an alternative storage mechanism (a database leaps to mind), and simply import/export xml when needed.
-  - 2010년의 스택오버플로우 글이지만, 여전히 유효하다.
+  - 2010년의 스택오버플로우 글이지만, 여전히 유효하다. :airplane: [Stack Overflow 원문](https://stackoverflow.com/questions/2480114/partially-modifying-an-xml-serialized-document)
 
 <br><br>
 
-## :fire::two: 잦은 Serialize()의 위험성
+## :fire::two: 잦은 Serialize의 위험성
 
 - I/O저장(느린 편) 때문에 그 프레임에 해야 할 일을 제시간에 끝내지 못했을 때, <br> 게임에서는 **렉**이 걸린다.
 > 캐릭터 레벨이 9 → 10이 됐다고 해보겠습니다. 
@@ -86,62 +89,24 @@ XmlDataManager.Instance.SerializeXmlData(myCharacterData);
 > 그 결과를 파일에 씁니다. Unity 메인 스레드에서 동기적으로 저장하면, 
 > 저장 호출이 끝날 때까지 그 스레드는 다음 게임 작업으로 넘어갈 수 없습니다.
 
+- 성능이 걱정되면 실제 기기에서 XML 저장에 걸린 시간과 호출 횟수를 확인한다.
+
 <br><br>
 
-## :fire::three: DirtyFlag 방식을 통해, Serialize의 호출 횟수를 줄인다.
+## :sparkles::three: DirtyFlag 방식을 통해, Serialize의 호출 횟수를 줄인다.
 
-- 행동 하나 안에서 모으기. 출금 버튼을 한 번 눌렀을 때 물과 낮잠을 모두 갱신하고, XML 저장에 성공한 뒤 화면에 출금 결과를 표시합니다. 플레이어가 완료로 보는 시점에는 두 값이 함께 저장돼 있습니다.
-- 여러 행동을 시간상 모으기. 레벨업할 때마다 화면에는 바로 표시하고, XML은 30초마다 저장한다고 가정합니다. 파일 쓰기는 줄지만, 직전 저장 이후에 플레이어가 이미 본 레벨업이 재실행 후 사라질 수 있습니다.
-게임에서 크리티컬하다고 느끼신 지점은 두 번째 경우입니다. 특히 기록 한 줄이 사라지는 것보다, 플레이어가 이미 끝났다고 믿은 행동이 되돌아오는 것이 더 큰 문제가 될 수 있습니다
+- Dirty Flag는 마지막 저장 이후에 변경이 생겼다는 표시다. 저장 시점에 이 표시를 확인하고, 저장에 성공하면 해제한다.
 
-#### :white_check_mark: 저장 시점은 성능 비용과 허용할 유실량을 함께 판단한다
+- 행동 하나 안에서 모으기. 물과 낮잠을 함께 출금하는 경우를 예로 들면, 출금 버튼을 한 번 눌렀을 때 물과 낮잠을 모두 갱신하고, XML 저장에 성공한 뒤 화면에 출금 결과를 표시합니다. 플레이어가 완료로 보는 시점에는 두 값이 함께 저장돼 있습니다.
+- 여러 행동을 시간상 모으기. 레벨업할 때마다 화면에는 바로 표시하고, XML은 30초마다 저장한다고 가정합니다. <br> 파일 쓰기는 줄지만, 직전 저장 이후에 플레이어가 이미 본 레벨업이 재실행 후 사라질 수 있습니다.
+- 플레이어가 이미 끝났다고 믿은 행동이 다음 실행에서 되돌아올 수 있다.
+- 모바일에서는 종료 콜백을 받기 전에 앱이 종료될 수 있다. 
+  - :airplane: [Unity OnApplicationQuit](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.OnApplicationQuit.html)
 
-- 자주 저장한다고 반드시 체감 성능이 떨어지는 것은 아니다. 직렬화할 데이터의 양, 파일 크기, 호출 빈도, 실제 기기에서 저장에 걸리는 시간을 함께 확인한다.
-- 저장을 미루면 마지막으로 정상 저장한 이후의 변경분을 잃을 수 있다. 먼저 어떤 변경을 얼마나 잃어도 되는지 정하고 저장 시점을 선택한다.
+<br><br>
 
-| 상황 | 검토할 저장 시점 |
-| --- | --- |
-| 잃으면 안 되는 보상·진행 결과가 확정됨 | 해당 작업이 끝났을 때 저장 |
-| 작은 변경이 짧은 시간에 반복됨 | 여러 변경을 모아 저장하거나 주기적으로 저장 |
-| 앱이 백그라운드로 전환됨 | 변경분을 저장하는 보조 시점으로 활용 |
+## :fire::four: Serialize의 비동기
 
-- 실제 변경이 있을 때만 저장한다. 현재 물 보상 처리도 Handler가 false를 반환하면 Manager가 XML 저장을 건너뛴다.
-- 종료 시점에만 저장하는 방식에 의존하지 않는다. 모바일에서는 운영체제가 앱을 종료하면서 종료 콜백을 호출하지 못할 수 있다. 백그라운드 전환 시 저장도 갑작스러운 종료에 대한 완전한 보장은 아니다. :airplane: [Unity OnApplicationQuit](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.OnApplicationQuit.html)
+#### :white_check_mark: 경험
 
-<br>
-
-#### :white_check_mark: XML 값의 부분 수정과 파일의 부분 쓰기는 구분한다
-- ![alt text](../captures/xml_serialize.png)
-- XML 문서의 특정 노드만 수정해도 일반적인 문서 저장에서는 문서 전체를 다시 기록한다. :airplane: [XDocument.Save](https://learn.microsoft.com/en-us/dotnet/api/system.xml.linq.xdocument.save?view=net-10.0)
-
-- 둘 다 I/O라는 이유로 시간이 같아지지는 않는다. 파일 열기·닫기 비용 외에 직렬화 작업량과 읽고 쓰는 양도 영향을 준다. 작은 파일에서는 차이가 작을 수 있고, 큰 파일에서는 전체 재작성 비용이 커질 수 있으므로 실제 기기에서 측정한다.
-- 파일이 커지고 기능마다 저장 빈도가 달라지면 기능별·기간별 파일 분리를 검토할 수 있다. Data 클래스를 나누는 것만으로 저장 파일까지 자동으로 나뉘지는 않는다.
-
-<br>
-
-#### :white_check_mark: 저장 전 종료와 저장 도중 종료는 다른 문제다
-
-| 종료된 시점 | 발생할 수 있는 문제 |
-| --- | --- |
-| 변경분을 아직 파일에 저장하지 않음 | 기존 저장 파일은 남아 있지만 마지막 저장 이후의 변경분을 잃음 |
-| 기존 파일을 덮어쓰던 중 종료됨 | 파일이 일부만 기록되어 기존 저장 데이터까지 읽지 못할 수 있음 |
-
-- 현재 코드는 기존 파일에 직접 덮어쓰므로, 저장 시점을 자주 잡는 것과 별개로 저장 도중 중단되는 상황도 고려해야 한다.
-- 보완 방향으로 임시 파일에 새 내용을 완성한 뒤 기존 파일을 교체하고, 이전 정상 파일을 백업으로 유지하는 방식을 검토할 수 있다.
-
-~~~text
-변경된 상태를 임시 파일에 기록
-→ 기록 완료 확인
-→ 기존 저장 파일 교체 및 이전 정상본 보관
-→ 다음 로드에서 저장 파일이 손상됐다면 백업 복구 검토
-~~~
-
-- 임시 파일과 백업만으로 모든 종료·전원 손실에서 무손실이 보장되는 것은 아니다. 대상 플랫폼에서 파일 교체와 버퍼의 디스크 반영, 실패 시 복구 동작을 확인해야 한다. :airplane: [파일 교체와 백업](https://learn.microsoft.com/en-us/dotnet/api/system.io.file.replace?view=net-10.0), :airplane: [파일 버퍼 반영](https://learn.microsoft.com/en-us/dotnet/api/system.io.filestream.flush?view=net-10.0)
-
-<br>
-
-#### :white_check_mark: 함께 맞아야 하는 데이터는 저장 단위도 함께 검토한다
-
-- 물 보상 기록을 추가할 때는 실제 지급 기록·금액과 중복 처리 판단용 날짜가 함께 맞아야 한다. 날짜만 저장되고 보상 기록이 저장되지 않으면, 다음 실행에서 지급된 것으로 판단하면서 실제 기록은 없는 상태가 될 수 있다.
-- 현재 코드는 지급 날짜를 저장하고 UI에 500을 표시하는 단계다. 누적 지급 기록을 추가할 때 무엇을 하나의 완료된 작업으로 저장할지 정해야 한다.
-- 파일을 분리하면 일부 파일만 저장되는 상황도 생길 수 있다. 성능을 위해 범위를 나누기 전에 함께 유지되어야 하는 상태인지 먼저 확인한다.
+- 당연히 비동기를 생각 할 수 밖에 없다.
