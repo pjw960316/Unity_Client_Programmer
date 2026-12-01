@@ -62,9 +62,6 @@ XmlDataManager.Instance.SerializeXmlData(myCharacterData);
 
 > 일반적인 XML 저장 방식에서는 캐릭터 레벨 하나만 바꿔도 XML 문서 전체를 다시 씁니다.
 
-> Xml is not a fixed-width record format. It is very hard (read: don't bother) to edit the internals without re-writing it. In most sensible use-cases of xml this is fine and expected. If this is a problem, consider an alternative storage mechanism (a database leaps to mind), and simply import/export xml when needed.
-  - 2010년의 스택오버플로우 글이지만, 여전히 유효하다.
-
 - Element라는 것은 XML을 해석하는 과정에서 부여되는 논리적인 구조일 뿐, <br> 실제 파일에 독립적인 저장 공간을 가지고 있는 것은 아니다. 
   - 그러니까 파일의 일부를 바꾸면 뒤에 전체가 밀릴 수도 있는 것.
   - 대학 다닐 때 '파일처리' 과제에서 경험했다.
@@ -73,6 +70,9 @@ XmlDataManager.Instance.SerializeXmlData(myCharacterData);
    - 다만 XML 값이 500에서 1000으로 바뀌면 길이가 늘어나므로 뒤쪽 내용까지 처리해야 한다. 
    - 일반적인 XML 직렬화가 변경된 필드의 바이트 위치를 찾아 부분 갱신해 주는 것은 아니다. 
    - :airplane: [파일 위치 지정](https://learn.microsoft.com/en-us/dotnet/api/system.io.filestream.seek?view=net-10.0)
+
+> Xml is not a fixed-width record format. It is very hard (read: don't bother) to edit the internals without re-writing it. In most sensible use-cases of xml this is fine and expected. If this is a problem, consider an alternative storage mechanism (a database leaps to mind), and simply import/export xml when needed.
+  - 2010년의 스택오버플로우 글이지만, 여전히 유효하다.
 
 #### :white_check_mark: 저장 시점은 성능 비용과 허용할 유실량을 함께 판단한다
 
