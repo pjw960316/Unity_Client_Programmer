@@ -109,6 +109,9 @@ XmlDataManager.Instance.SerializeXmlData(myCharacterData);
 
 ## :fire::four: Serialize의 비동기
 
+- XML 저장은 객체를 XML로 변환하는 CPU 작업과 파일에 기록하는 I/O 작업으로 나뉜다.
+- 단순히 async/await를 사용한다고 해서 직렬화 작업이 메인 스레드에서 벗어나는 것은 아니다.
+
 #### :white_check_mark: 경험
 
 - 당연히 비동기를 생각 할 수 밖에 없다.
