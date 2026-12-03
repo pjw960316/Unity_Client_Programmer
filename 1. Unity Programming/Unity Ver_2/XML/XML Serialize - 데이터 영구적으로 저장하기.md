@@ -95,15 +95,7 @@ XmlDataManager.Instance.SerializeXmlData(myCharacterData);
 
 <br><br>
 
-## :sparkles::three: DirtyFlag 방식을 통해, Serialize의 호출 횟수를 줄인다.
-
-- Dirty Flag는 마지막 저장 이후에 변경이 생겼다는 표시다. 저장 시점에 이 표시를 확인하고, 저장에 성공하면 해제한다.
-
-- 행동 하나 안에서 모으기. 물과 낮잠을 함께 출금하는 경우를 예로 들면, 출금 버튼을 한 번 눌렀을 때 물과 낮잠을 모두 갱신하고, XML 저장에 성공한 뒤 화면에 출금 결과를 표시합니다. 플레이어가 완료로 보는 시점에는 두 값이 함께 저장돼 있습니다.
-- 여러 행동을 시간상 모으기. 레벨업할 때마다 화면에는 바로 표시하고, XML은 30초마다 저장한다고 가정합니다. <br> 파일 쓰기는 줄지만, 직전 저장 이후에 플레이어가 이미 본 레벨업이 재실행 후 사라질 수 있습니다.
-- 플레이어가 이미 끝났다고 믿은 행동이 다음 실행에서 되돌아올 수 있다.
-- 모바일에서는 종료 콜백을 받기 전에 앱이 종료될 수 있다. 
-  - :airplane: [Unity OnApplicationQuit](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.OnApplicationQuit.html)
+## :fire::three: :airplane: [필요할 때까지 미뤘다가 한 번에 처리하기 - Dirty Flag](../../Design%20Pattern/%ED%95%84%EC%9A%94%ED%95%A0%20%EB%95%8C%EA%B9%8C%EC%A7%80%20%EB%AF%B8%EB%A4%98%EB%8B%A4%EA%B0%80%20%ED%95%9C%20%EB%B2%88%EC%97%90%20%EC%B2%98%EB%A6%AC%ED%95%98%EA%B8%B0%20-%20Dirty%20Flag.md)
 
 <br><br>
 
