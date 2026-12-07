@@ -55,12 +55,13 @@
 
 <br><br>
 
-## 유용한 확장
+## :fireworks: Extension
 
 #### :white_check_mark: MarkItDown
 
 - **경험**
-  - 대학 노트를 PDF로 보관할 때는 GitHub에서 자주 열어보거나 내용을 고치기 어려웠다. PDF를 Markdown으로 바꿔 두니 필요한 절을 찾아 다시 읽고 바로 정리할 수 있었다.
+  - 대학 노트를 PDF로 보관할 때는 GitHub에서 자주 열어보거나 내용을 고치기 어려웠다. 
+  - PDF를 Markdown으로 바꿔 두니 필요한 절을 찾아 다시 읽고 바로 정리할 수 있었다.
   - PDF를 이미 VS Code에서 열어보므로 MarkItDown을 확장으로 설치했다. 같은 편집기에서 원본을 열고 변환 결과까지 손볼 수 있다.
 - **설치와 사용**
   - `Ctrl+Shift+X`에서 `@id:bioinfo.markitdown-vscode`를 검색해 설치한다.
