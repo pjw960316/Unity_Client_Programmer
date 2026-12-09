@@ -14,8 +14,8 @@
 
 #### :white_check_mark: 최신 모델과 추론 수준
 
-- 모델: 최신 Sol.
-- 추론 수준: Medium 기본. 복잡한 설계나 어려운 오류에서는 High 이상을 사용한다.
+- 모델: 최신 Sol
+- 추론 수준: High 이상
 
 <br><br>
 
@@ -30,5 +30,5 @@
 
 #### :white_check_mark: 최신 모델과 추론 수준
 
-- 모델: 최신 Sol.
-- 추론 수준: Medium 기본. 복잡한 기술 내용이나 설계 판단을 검토할 때는 High 이상을 사용한다.
+- 모델: 최신 Sol
+- 추론 수준: Medium + Fast Mode
