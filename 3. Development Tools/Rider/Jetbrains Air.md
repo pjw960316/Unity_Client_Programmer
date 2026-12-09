@@ -1,13 +1,3 @@
-- 
-- 
-- 업무 단위로 컨텍스트를 분리한다는 점
-
-- Codex 1호 , Codex 2호 , 
-  - 셋이서 같은 프로젝트는 공유 가능
-  - 셋이서 대화 내용은 공유 불가
-  - 장점은 각각 추론 정도 다르게 할 수 있음.
-  - 중간에 다른 codex 돌리기 됨
-
 ## :fire: Jetbrains Air의 가치는 Codex 1호, Codex 2호 ... Codex n호를 쉽게 돌릴 수 있는 것
 
 #### :white_check_mark: GPT의 내용
