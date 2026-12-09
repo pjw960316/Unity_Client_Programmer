@@ -22,6 +22,8 @@
 
 #### :white_check_mark: 각각의 codex의 책임은 다른 문서에 적었다.
 
+- :airplane:[Codex 병렬 운영](https://github.com/pjw960316/Unity_Client_Programmer/blob/main/1.%20Unity%20Programming/AI-Assisted-Development/Codex%20%EB%B3%91%EB%A0%AC%20%EC%9A%B4%EC%98%81.md)
+
 <br><br>
 
 ## :fireworks: Codex 1호 & Codex 2호가 <br> Codex 1호 & Junie 1호보다 낫다.
