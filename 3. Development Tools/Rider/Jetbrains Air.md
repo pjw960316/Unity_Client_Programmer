@@ -1,0 +1,2 @@
+- Parallel Sessions가 가치 있어 보입니다.
+- 굳이 Claude나 Gemini를 추가할 필요도 없습니다. 동일한 Codex를 여러 세션으로 운용하면 됩니다.
