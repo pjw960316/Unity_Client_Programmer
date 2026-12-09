@@ -70,7 +70,7 @@
 
 #### :white_check_mark: CODEX_Rider
 
-- :airplane:[Codex 병렬 운영](https://github.com/pjw960316/Unity_Client_Programmer/blob/main/3.%20Development%20Tools/Rider/Jetbrains%20Air.md)
+- :airplane:[Codex 병렬 운영](https://github.com/pjw960316/Unity_Client_Programmer/blob/main/1.%20Unity%20Programming/AI-Assisted-Development/Codex%20%EB%B3%91%EB%A0%AC%20%EC%9A%B4%EC%98%81.md)
 
 <br>
 
