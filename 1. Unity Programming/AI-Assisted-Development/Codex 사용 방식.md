@@ -68,21 +68,9 @@
 
 <br>
 
-#### :white_check_mark: CODEX_Rider_Plugin_Main
+#### :white_check_mark: CODEX_Rider
 
-- **개발, 설계, 프로젝트 코드 기반 과외를 담당한다.**
-  - 실제 코드에서 호출 관계나 실행 흐름, 데이터 변경을 따라가며 이해한다.
-  - 코드를 수정할 일이 없는 날에도 <br> 코드를 보면서 해야 하는 공부라면 Rider를 사용한다.
-- **평소에는 Rider Plugin Main을 기본으로 사용한다.**
-
-<br>
-
-#### :white_check_mark: CODEX_Rider_Plugin_Sub (필요할 때 만)
-
-- Main이 장시간 작업하는 동안 과외가 필요하면 Fork
-- 분기 시점까지의 대화를 기반으로 학습
-- 코드 수정 없이 분석과 설명 중심으로 활용
-- 학습이 끝나면 세션 종료
+- :airplane:[Jetbrains Air](https://github.com/pjw960316/Unity_Client_Programmer/blob/main/3.%20Development%20Tools/Rider/Jetbrains%20Air.md)
 
 <br>
 
