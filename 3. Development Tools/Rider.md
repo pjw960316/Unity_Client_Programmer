@@ -9,14 +9,19 @@
 
 #### :white_check_mark: 자동완성
 
-- **ON**
-  - Show suggestions as your type
-  - Preselect the best match to insert it by pressing dot, parentheses, and other keys
+- :green_circle:**ON**
+  - **Show suggestions as your type**
+    - 현재 입력 중인 코드를 기반으로 변수, 메서드, 클래스 등의 자동완성 후보를 표시한다.
+  - **Preselect the best match to insert it by pressing dot, parentheses, and other keys**
 
 <br>
 
-- **OFF**
-  - Code Completion -> Inline 전체
+- :red_circle:**OFF**
+  - **Code Completion -> Inline 전체**
+    - AI 모델을 기반으로 코드 한 줄 또는 여러 줄을 예측하여 제안한다.
+    - 일반적인 자동완성과 달리, 아직 작성하지 않은 코드까지 예측한다.
+    - CODEX가 코드 작성을 대부분 하고 있다.
+    - 자동완성의 성능이 맘에 들지 않다.
 
 <br>
 
@@ -42,7 +47,8 @@
 
 #### :white_check_mark: 내가 기록한 Visual Studio 계열 키맵
 
-- `Settings → Keymap`에서 `Visual Studio` 또는 복사해서 만든 개인 키맵을 선택한다. 아래 키는 개인 기록 기준이며 실제 할당은 Keymap에서 확인한다.
+- `Settings → Keymap`에서 `Visual Studio` 또는 복사해서 만든 개인 키맵을 선택한다. 
+- 아래 키는 개인 기록 기준이며 실제 할당은 Keymap에서 확인한다.
 
 | 동작 | 단축키 |
 | --- | --- |
