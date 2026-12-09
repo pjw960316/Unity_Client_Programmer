@@ -1,21 +1,22 @@
-# Rider
-
-## 설치와 개인 설정
-
-#### :white_check_mark: 설치와 화면
-
-- Rider는 JetBrains Toolbox에서 설치하고 업데이트한다.
-- 테마는 `Dark`, 에디터 색상은 `Rider Dark`를 사용한다. Tool Window 중에서는 `TODO` 목록을 자주 쓴다.
-- 설정은 `Ctrl+Alt+S`로 연다.
-
-<br>
+## :fireworks:  개인 설정
 
 #### :white_check_mark: 플러그인과 자동완성
 
-- `Settings → Plugins`에서 사용하는 플러그인을 확인한다. 기록해 둔 플러그인은 CognitiveComplexity, GitHub Copilot이다.
-- Windows의 Rider 설정 폴더는 `%APPDATA%\JetBrains\Rider<버전>`이다. `disabled_plugins.txt`에서 비활성화한 플러그인, `bundled_plugins.txt`에서 기본 제공 플러그인 목록을 확인한다.
-- 프로젝트에서 쓰는 플러그인 목록은 프로젝트의 `Docs/Riders_Plugins.md`에 기록한다.
-- 메서드 이름 같은 기본 자동완성은 켜 둔다. Codex와 작업할 때 코드 줄 전체를 제안하는 기능이 방해돼 Full Line Code Completion 플러그인은 제거했다.
+- Windows의 Rider 설정 폴더는 `%APPDATA%\JetBrains\Rider<버전>`이다.
+  - `disabled_plugins.txt`에서 비활성화한 플러그인, `bundled_plugins.txt`에서 기본 제공 플러그인 목록을 확인한다.
+
+<br>
+
+#### :white_check_mark: 자동완성
+
+- **ON**
+  - Show suggestions as your type
+  - Preselect the best match to insert it by pressing dot, parentheses, and other keys
+
+<br>
+
+- **OFF**
+  - Code Completion -> Inline 전체
 
 <br>
 
@@ -31,12 +32,13 @@
 #### :white_check_mark: C# 검사와 코드 정리
 
 - `Settings → Editor → Inspection Settings → Inspection Severity`에서 C# 검사 강도를 조정한다.
-- 편집기에서 특정 검사만 조정할 때는 `Alt+Enter`로 해당 검사의 심각도 설정을 연다. 자동 프로퍼티 제안도 검사 설정에서 필요한 것만 켠다.
+- 편집기에서 특정 검사만 조정할 때는 `Alt+Enter`로 해당 검사의 심각도 설정을 연다. 
+- 자동 프로퍼티 제안도 검사 설정에서 필요한 것만 켠다.
 - 코드 정리 시 한 줄 제어문에 붙인 중괄호를 유지하도록 불필요한 중괄호 제거 옵션을 끈다.
 
 <br><br>
 
-## 자주 쓰는 단축키
+## :fireworks: 자주 쓰는 단축키
 
 #### :white_check_mark: 내가 기록한 Visual Studio 계열 키맵
 
