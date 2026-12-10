@@ -25,8 +25,6 @@
 - 그러므로 함수 호출을 하는 과정에서 생기는 오버헤드가 사라져 속도가 빨라집니다.
 - 현대의 컴파일러는 자동으로 Inline을 하기 때문에 권장 사항일 뿐입니다.
 
-![인라인 함수의 코드와 결과](Object-Oriented%20Programming/03-inline-examples.png)
-
 <br>
 
 #### :white_check_mark: new / delete
@@ -42,19 +40,13 @@
   - 강제 형 변환을 하지 않습니다.
   - 알아서 해당 자료형만큼 배열의 크기를 힙에 할당하므로 sizeof 연산을 하지 않아도 됩니다.
 
-  ![기본 자료형 new 예제](Object-Oriented%20Programming/04-new-basic-type.png)
-
 - **다양한 자료형 new**
   - int를 선언할 때와 완벽하게 동일합니다.
   - 자동으로 `pair<int,int>`의 크기만큼 10개의 heap 영역을 할당합니다.
 
-  ![pair를 동적으로 할당한 예제](Object-Oriented%20Programming/05-new-pair.png)
-
 - **배열의 동적 할당**
   - **내가 데이터라고 생각한 개념을 윤성우 선생님은 객체라고 표기하셨습니다.**
   - **① 그림1**
-
-    ![동적 할당의 그림 1](Object-Oriented%20Programming/05-dynamic-allocation-figure-1.png)
 
     - 가장 익숙한 int형을 이용하여 동적 할당 구문을 완벽하게 분석해 보겠습니다.
     - 그림을 참조하면, 다양한 자료형으로 힙에 동적으로 선언한 배열도 가리키는 포인터 변수의 크기는 8 bytes로 동일합니다.
@@ -62,12 +54,8 @@
     - int형으로 5개의 원소를 배열 형태로 힙에 연속적으로 할당하고, 8 bytes 크기의 포인터 변수(arr2)에 해당 배열의 가상 주소를 저장합니다.
     - 포인터 변수 arr2에 저장된 값(arr2)과 포인터 변수 arr2가 참조하는 배열의 가상 주소(`&arr2[0]`)는 같은 값을 갖지만, 포인터 변수 arr2의 가상 주소(`&arr2`)는 전혀 다른 값을 가집니다.
 
-    ![동적으로 할당한 배열과 포인터 주소 도식](Object-Oriented%20Programming/06-dynamic-allocation-addresses.png)
-
     - 결론적으로, 위의 동적 할당 선언 방식은 heap에 2가지 데이터를 동시에 만드는데, 먼저 어떤 객체(변수 OR 배열 OR class의 객체)에 대한 메모리 공간을 할당하고, 해당 객체를 가리키는(참조하는) 언제나 8 bytes의 크기를 갖는 포인터 변수를 할당하고 해당 객체의 주소를 저장하여 연결시킵니다. 또한 이 개념은 일반적인 배열에서만 적용되는 개념이 아니라 struct와 class에서도 동일하게 적용됩니다. 이 내용을 컴퓨터 공학과 2학년 때 배웠지만 이제야 완벽하게 이해합니다.
   - **② 그림2**
-
-    ![동적 할당의 그림 2](Object-Oriented%20Programming/06-dynamic-allocation-figure-2.png)
 
     - C++ 컴파일러는 포인터 연산의 가능성 여부를 판단할 때, 포인터의 자료형을 기준으로 판단하지, 실제 가리키는 객체의 자료형을 기준으로 판단하지 않습니다.
     - 불안정한 형식은 사용할 수 없다고 ERROR가 발생합니다. ERROR가 나는 이유는 double형 객체(데이터)를 가리켜야 하는 포인터에 int형 객체(데이터)가 저장되어 있기 때문입니다.
@@ -85,26 +73,18 @@
   - **① `const int* ptr`**
     - 포인터에 저장된 가상 주소에 저장된 값을 변경할 수 없습니다.
 
-    ![const int* ptr 코드와 결과](Object-Oriented%20Programming/07-const-pointer-value.png)
-
   - **② `int* const ptr`**
     - 포인터에 저장된 가상 주소를 변경할 수 없습니다.
     - 다시 말해 해당 포인터가 가상 메모리의 다른 가상 주소를 가리킬 수 없습니다.
-
-    ![int* const ptr 코드와 결과](Object-Oriented%20Programming/07-const-pointer-address.png)
 
 - **const method**
   - Change() method 뒤에 const를 붙임으로써 해당 method를 const method로 변경시켰습니다.
   - const method는 객체의 멤버 변수에 저장된 값을 변경하지 못합니다. 변경하면 아래의 컴파일 에러가 발생합니다.
   - 그러므로 const method 내에서는 일반 method는 올 수 없고 const method만 올 수 있습니다. const method가 아닌 일반 method는 멤버 변수를 변경시킬 우려가 있기 때문에 사전에 컴파일러가 차단시킵니다.
 
-  ![const 메서드의 코드와 컴파일 오류](Object-Oriented%20Programming/08-const-method.png)
-
 - **const 객체**
   - 객체를 만들 때 const를 붙여 해당 객체의 모든 내용을 변경하지 않겠다고 선언합니다.
   - const의 성질로 인해 해당 객체에서는 const method만 호출이 가능하고, 일반 method는 호출이 불가능합니다.
-
-  ![const 객체 예제](Object-Oriented%20Programming/09-const-object.png)
 
 <br>
 
@@ -114,11 +94,7 @@
   - 정적 할당과 동적 할당의 차이는 결국 Stack에 할당하느냐, Heap에 할당하느냐에 대한 차이입니다. 그러므로 가상 주소를 확인하는 방식도 당연히 동일합니다.
   - 그림을 확인하면, 두 배열의 주소를 확인하는 방식이 완벽하게 동일함을 알 수 있습니다.
 
-  ![정적·동적 할당의 주소 확인 코드와 결과](Object-Oriented%20Programming/10-static-allocation-addresses.png)
-
 - **static 멤버 변수**
-
-  ![static 멤버 변수의 주소를 확인하는 코드와 출력](Object-Oriented%20Programming/11-static-member-addresses.png)
 
   - **① 1번 출력**
     - 메모리의 Stack 영역에 클래스에 대한 객체 3개를 선언하고, 각각의 객체의 가상 주소를 출력합니다.
@@ -133,8 +109,6 @@
     - Stack 영역에 할당한 obj[]객체와 무관하게 Heap 영역에 동적으로 arr[]객체를 할당합니다. 그러므로 1번 출력과 비교해보면 가상 주소의 차이를 확연하게 알 수 있습니다.
 
 - **static 멤버 변수 확인**
-
-  ![static 멤버 변수 초기화와 출력 예제](Object-Oriented%20Programming/12-static-member-access.png)
 
   - static 멤버 변수는 클래스 밖에서 초기화를 해줍니다.
   - 아래의 printf문처럼 적어주면 클래스 멤버 변수의 값을 확인할 수 있습니다.
@@ -206,21 +180,15 @@
 - 만들어진 객체가 클래스에서 자신을 의미하는 포인터로 this를 사용합니다.
 - this는 결국 클래스의 멤버를 가리키고 지역 변수는 가리키지 못하기 때문에 클래스의 method에서 만든 지역 변수와 클래스의 멤버 변수가 이름이 같아도 this를 이용하면 차이를 나타낼 수 있습니다. (윤성우 c++ 198 참조)
 
-![this 포인터 예제](Object-Oriented%20Programming/15-this-pointer.png)
-
 <br>
 
 #### :white_check_mark: 정보 은닉과 캡슐화
 
 - **정보 은닉**
 
-  ![정보 은닉에 대한 원본 자료](Object-Oriented%20Programming/16-information-hiding.png)
-
   - 제한된 방법으로의 접근만 허용을 해서 잘못된 값이 저장되지 않도록 도와야 하고, 또 실수를 했을 때, 실수가 쉽게 발견되도록 해야 하기 때문에 정보 은닉을 사용합니다.
 
 - **캡슐화**
-
-  ![캡슐화에 대한 원본 자료](Object-Oriented%20Programming/16-encapsulation.png)
 
   - 관련 있는 함수와 변수를 하나의 클래스 안에 묶는 개념입니다.
   - ‘관련 있는’이라는 용어의 범위를 결정하는 일은 쉽지 않기 때문에 캡슐화 과정은 어렵습니다.
@@ -267,11 +235,7 @@
 
 - **상속 예제 및 멤버 변수 출력**
 
-  ![상속 예제와 멤버 변수 출력](Object-Oriented%20Programming/18-derived-constructor.png)
-
 - **부모 클래스의 객체와 자식 클래스의 객체에 대한 가상 주소**
-
-  ![부모 객체와 자식 객체의 가상 주소 예제](Object-Oriented%20Programming/18-derived-object-addresses.png)
 
   - 상속을 받아도 부모 클래스의 객체와 자식 클래스의 객체의 멤버에 대한 가상 주소는 독립적입니다.
 
@@ -312,21 +276,15 @@
 - **성질**
   - 부모 클래스의 형으로 자식 클래스의 객체를 만들 수 있는 것이 다형성의 기본입니다.
 
-  ![다형성의 기본 예제](Object-Oriented%20Programming/20-polymorphism-basics.png)
-
 <br>
 
 #### :white_check_mark: 다형성의 성질을 적용하지 않음 vs 다형성의 성질을 적용함 (실무 경험이 없어서 확실한 답변을 내놓지 못했고, 책과 모호한 인터넷 글 작성)
-
-![다형성 적용 여부를 비교하는 클래스 예제](Object-Oriented%20Programming/21-polymorphism-comparison.png)
 
 - **다형성 X**
   - Child는 Parent의 모든 멤버를 상속받기 때문에 3가지 함수를 모두 호출할 수 있습니다.
   - Child 형이므로, Func()의 경우 오버라이딩된 함수를 호출합니다.
 
 - **다형성 O**
-
-  ![다형성을 적용한 포인터 예제](Object-Oriented%20Programming/21-polymorphism-pointer-types.png)
 
   - C++ 컴파일러는 포인터 연산의 가능성 여부를 판단할 때, 포인터의 자료형을 기준으로 판단하지, 실제 가리키는 객체의 자료형을 기준으로 판단하지 않습니다.
   - 다형성을 적용하여 Parent 형으로 객체를 생성하면, Parent 클래스에 존재하는 멤버에만 접근이 가능하며, Child 클래스에 존재하는 멤버에 접근하면 컴파일 에러가 발생합니다. 정리하면, 포인터형에 해당하는 클래스에 정의된 멤버에만 접근이 가능합니다.
@@ -356,8 +314,6 @@
   - 정리하면, 가상 함수로 선언한 함수는 포인터의 자료형을 기반으로 호출 대상을 결정하지 않고, 포인터 변수가 실제로 가리키는 객체를 참조하여 호출의 대상을 결정하게 됩니다.
   - 여전히 Child 클래스에만 존재하는 Child_Func()는 Parent 클래스의 함수를 오버라이딩한 함수가 아니므로 호출 시 컴파일 에러가 발생합니다.
 
-  ![가상 함수의 호출 흐름과 컴파일 오류](Object-Oriented%20Programming/23-virtual-function-flow.png)
-
 <br>
 
 #### :white_check_mark: 가상 함수의 성질
@@ -379,13 +335,9 @@
 - 부모 클래스인 Toy 클래스의 pushBtn()은 순수 가상 함수입니다.
 - 그로 인해, Toy 클래스는 추상 클래스가 됩니다.
 
-![Toy 클래스의 순수 가상 함수 예제](Object-Oriented%20Programming/25-pure-virtual-function.png)
-
 - 함수의 몸체가 정의되지 않은 가상 함수
 - 함수에 0을 대입하여 컴파일러에게 해당 함수가 순수 가상 함수임을 알립니다. 그로 인해 컴파일러는 함수의 몸체가 정의되지 않았음에도 불구하고 컴파일 오류를 일으키지 않습니다.
 - 순수 가상 함수는 추상 메소드(=Abstract Method)와 완전히 동일한 용어입니다.
-
-![추상 메서드에 대한 원본 자료](Object-Oriented%20Programming/25-abstract-method-source.png)
 
 <br>
 
@@ -403,13 +355,9 @@
 - 모든 함수가 순수 가상 함수이므로 상속받고, 오버라이딩해서 기능(Body)을 추가해야 합니다.
 - 상속받았는데 기능(Body)을 추가하지 않으면 컴파일 에러?
 
-![인터페이스 예제](Object-Oriented%20Programming/26-interface-example.png)
-
 <br>
 
 #### :white_check_mark: 추상 클래스 vs 인터페이스
-
-![추상 클래스와 인터페이스를 비교하는 원본 자료](Object-Oriented%20Programming/27-abstract-class-vs-interface.png)
 
 <br>
 
@@ -424,8 +372,6 @@
   - GoldItem(=Class)은 MonoBehaviour(=Class)와 IItem(=Interface)을 상속받습니다.
   - GoldItem은 IItem에 존재하는 모든 Method를 구현해야 합니다.
 
-  ![Unity에서 GoldItem을 선언한 예제](Object-Oriented%20Programming/28-unity-gold-item.png)
-
 - **인터페이스를 사용해야 하는 이유 (게임을 예시로 설명)**
   - 이 게임에는 아이템이 1,000 종류가 있고 플레이어와 닿으면 해당 아이템이 자동으로 사용됩니다.
   - 아이템이 자동으로 사용되는 기능은 Use 라는 Method로 구현합니다.
@@ -436,10 +382,6 @@
 
     - **허접한 기존의 방식**
 
-      ![분기문을 사용한 기존 Unity 아이템 예제](Object-Oriented%20Programming/29-unity-item-branches.png)
-
     - **Interface를 사용한 훌륭한 방식**
-
-      ![인터페이스를 사용한 Unity 아이템 예제](Object-Oriented%20Programming/29-unity-item-interface.png)
 
       - Reference : :airplane: <https://www.udemy.com/course/retr0-unity/learn/lecture/8609448#overview>
