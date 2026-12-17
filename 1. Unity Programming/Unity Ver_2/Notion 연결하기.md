@@ -64,6 +64,24 @@ using (var request = new UnityWebRequest(NOTION_SEARCH_URL, "POST"))
 
 <br><br>
 
+## :sparkles: UnityWebRequest.Post의 세 인자
+
+#### :white_check_mark: 경험
+
+- 첫 번째 인자는 Notion의 어느 기능에 요청할지 정하는 주소라고 이해했다. 페이지 검색에서는 주소가 고정되어 있으니, 찾는 대상을 바꾸려면 두 번째 인자를 보면 된다.
+- 처음에는 세 번째 인자에 `application/json`을 쓰면 JSON 응답을 달라는 뜻이라고 생각했다.
+
+<br>
+
+#### :white_check_mark: Notion 페이지 검색에 대입하기
+
+- **첫 번째 인자**는 요청 주소다. 제목 검색은 `/v1/search`로 보낸다.
+- **두 번째 인자**는 요청 본문이다. JSON의 `query`에 찾을 제목을 넣고, Unity는 그 JSON 문자열을 UTF-8 바이트로 바꾼다.
+- **세 번째 인자**는 `Content-Type` 헤더 값이다. `application/json`은 내가 보내는 본문의 형식이다. 받고 싶은 응답 형식은 `Accept: application/json`으로 알려줄 수 있다.
+- :airplane: [UnityWebRequest.Post 문서](https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/networking/unitywebrequest/post#poststring-string-string)
+
+<br><br>
+
 ## :sparkles: 페이지 정보는 Search API로 제목을 검색해서 찾는다.
 
 - API 주소: `https://api.notion.com/v1/search`
@@ -102,3 +120,19 @@ RequestNotionPage(requestJson).Forget();
 - `query`를 생략하면 제목 조건 없이, 해당 연결에 공유된 페이지 또는 데이터 소스를 조회한다.
 - `filter`를 `"page"`로 지정했다면 그중 페이지만 반환한다.
 - :airplane: [Notion — Search by title](https://developers.notion.com/reference/post-search)
+
+<br><br>
+
+## :sparkles: Unity에서 보낸 요청과 Notion의 검색 결과 확인하기
+
+#### :white_check_mark: 경험
+
+- Notion 페이지를 찾다가 결과가 100개씩 나와 원하는 페이지를 제대로 찾고 있는지 헷갈렸다.
+- 생각해 보니 Unity가 클라이언트로서 Notion 서버에 요청을 보내고 응답을 받는 흐름이었다. 예전에 적어둔 클라이언트·서버와 응용 계층 이야기가 이 요청으로 이어졌다. :airplane: [Network](../../2.%20Computer%20Science/Network.md) · :airplane: [Socket & Session](../../2.%20Computer%20Science/Network/Socket%20%26%20Session.md)
+
+<br>
+
+#### :white_check_mark: 요청과 응답에서 볼 것
+
+- **요청**은 `POST /v1/search`로 보낸다. `Authorization` 헤더에는 Bearer 토큰을, JSON 본문에는 찾을 제목인 `query`를 넣는다.
+- **응답**의 `HTTP 200`은 요청이 성공했다는 뜻이다. 찾던 페이지는 `results`의 제목과 ID로 확인한다. 100개는 이번 응답에 담긴 결과 수이고, 다음 묶음이 있는지는 `has_more`로 확인한다.
