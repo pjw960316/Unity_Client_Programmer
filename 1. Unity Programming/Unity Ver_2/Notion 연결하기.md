@@ -10,6 +10,21 @@
 
 <br><br>
 
+## :sparkles: 이슈 추적
+
+#### :one: 검색어를 큰따옴표로 감싸니 원하는 페이지를 찾았다
+
+- `12/17 (목) [개발 몰두]` 페이지를 찾으려는데 검색 결과가 100개씩 나와, 요청이 들어간 것과 원하는 페이지가 검색된 것을 어떻게 확인해야 할지 헷갈렸다.
+- 검색어를 `12/17 (목)`으로 줄이고 큰따옴표로 감싸서 보냈더니 원하는 페이지가 나왔다.
+
+  ```csharp
+  RequestNotionPage("\"12/17 (목)\"").Forget();
+  ```
+
+- C#의 `\"`는 문자열 안에 큰따옴표 한 글자를 넣는다. 그래서 Notion이 받는 `query` 값에는 `"12/17 (목)"`처럼 큰따옴표가 실제로 들어간다.
+
+<br><br>
+
 ## :fire: 토큰 관리
 - 환경 변수란 무엇인가? 똑똑하면서도 어리버리한 컴퓨터를 위해서 미리 경로나 값 등을 지정해 둔 것을 환경 변수(env)라고 할 수 있다. 
 - 로컬 환경 변수를 이용해서 관리하는 게?
@@ -79,6 +94,23 @@ using (var request = new UnityWebRequest(NOTION_SEARCH_URL, "POST"))
 - **두 번째 인자**는 요청 본문이다. JSON의 `query`에 찾을 제목을 넣고, Unity는 그 JSON 문자열을 UTF-8 바이트로 바꾼다.
 - **세 번째 인자**는 `Content-Type` 헤더 값이다. `application/json`은 내가 보내는 본문의 형식이다. 받고 싶은 응답 형식은 `Accept: application/json`으로 알려줄 수 있다.
 - :airplane: [UnityWebRequest.Post 문서](https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/networking/unitywebrequest/post#poststring-string-string)
+
+<br><br>
+
+## :sparkles: 부모 페이지와 자식 페이지는 같은 Page 타입이다
+
+#### :white_check_mark: 경험
+
+- 계획표가 `계획표 → 2026년 12월 → 12월 17일`처럼 여러 단계라서, 12월과 12월 17일을 같은 종류의 페이지로 봐도 되는지 궁금했다.
+- 확인해 보니 둘 다 `Page`다. 12월 페이지가 부모이고 12월 17일 페이지가 그 아래 자식이다.
+
+<br>
+
+#### :white_check_mark: API에서 확인하는 값
+
+- `object`는 객체 종류다. 두 페이지 모두 `page`이고, `id`는 페이지마다 다르다.
+- `parent`는 어디에 속하는지 나타낸다. 12월 17일 페이지의 `parent.page_id`는 12월 페이지의 ID다. 검색에서 같은 제목이 여럿 나오면 부모 ID를 확인해서 원하는 달의 페이지를 고를 수 있다.
+- :airplane: [Notion Page 객체](https://developers.notion.com/reference/page) · :airplane: [Notion Parent 객체](https://developers.notion.com/reference/parent-object)
 
 <br><br>
 
