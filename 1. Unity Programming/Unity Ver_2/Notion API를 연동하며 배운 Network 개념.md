@@ -27,6 +27,28 @@
 
 <br><br>
 
+## :fire: PAT은 내 권한으로 Notion API에 접근하기 위한 개인용 토큰이다.
+- PAT은 **Personal Access Token**의 약자다.
+- PAT은 하나의 워크스페이스에 속하며, 발급한 사용자의 접근 권한을 사용한다. <br> 다시 말해, PAT이 있으면 내 노션에 접근 할 수 있다.
+- 내가 접근할 수 있는 비공개 문서도 API로 읽을 수 있다.
+  - 문서를 웹에 공개할 필요는 없다.
+
+<br><br>
+
+토큰 관리
+- 환경 변수란 무엇인가? 똑똑하면서도 어리버리한 컴퓨터를 위해서 미리 경로나 값 등을 지정해 둔 것을 환경 변수(env)라고 할 수 있다.
+- 로컬 환경 변수를 이용해서 관리하는 게?
+
+<br><br>
+
+## :sparkles: PAT은 Windows 사용자 환경 변수에서 읽는다.
+
+- 현재는 Windows 사용자 환경 변수 `NotionToken`에 PAT을 저장한다.
+- 읽은 값을 private 필드 `_notionToken`에 보관하고 요청마다 사용한다.
+- 토큰 자체는 소스 코드나 Resources에 넣지 않는다.
+
+<br><br>
+
 ## :fireworks: Notion과의 연결 과정
 
 #### :white_check_mark: 경험
@@ -110,28 +132,6 @@ using (var request = UnityWebRequest.Post(NOTION_SEARCH_URL, query, "application
 
 
 <br>
-
-<br><br>
-
-토큰 관리
-- 환경 변수란 무엇인가? 똑똑하면서도 어리버리한 컴퓨터를 위해서 미리 경로나 값 등을 지정해 둔 것을 환경 변수(env)라고 할 수 있다.
-- 로컬 환경 변수를 이용해서 관리하는 게?
-
-<br><br>
-
-## :fire: PAT은 내 권한으로 Notion API에 접근하기 위한 개인용 토큰이다.
-- PAT은 **Personal Access Token**의 약자다.
-- PAT은 하나의 워크스페이스에 속하며, 발급한 사용자의 접근 권한을 사용한다. <br> 다시 말해, PAT이 있으면 내 노션에 접근 할 수 있다.
-- 내가 접근할 수 있는 비공개 문서도 API로 읽을 수 있다.
-  - 문서를 웹에 공개할 필요는 없다.
-
-<br><br>
-
-## :sparkles: PAT은 Windows 사용자 환경 변수에서 읽는다.
-
-- 현재는 Windows 사용자 환경 변수 `NotionToken`에 PAT을 저장한다.
-- 읽은 값을 private 필드 `_notionToken`에 보관하고 요청마다 사용한다.
-- 토큰 자체는 소스 코드나 Resources에 넣지 않는다.
 
 <br><br>
 
