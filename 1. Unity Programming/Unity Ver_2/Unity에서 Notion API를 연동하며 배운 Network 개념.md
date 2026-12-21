@@ -27,7 +27,49 @@
 
 <br><br>
 
-## :fire: 토큰 관리
+## :fireworks: Notion과의 연결 과정
+
+#### :white_check_mark: 경험
+
+- 어렴풋 알고 있는 것.
+- Notion Web Server에게 일단 정상 통신 (이게 네트워크 7계층?) 됐는지 확인 받음
+- 그리고 이제 PAT 인증 받으면 무한히 web과 통신한다고 생각했다. 세션이 끊기면
+- 요 부분을 내가 대학 때 배운 Network와 연결지으면 되겠다.
+
+<br>
+
+#### :white_check_mark: 실제 통신 흐름
+
+- HTTP/1.1 또는 HTTP/2로 새로운 연결을 수립하는 경우의 흐름이다.
+
+  ```mermaid
+  sequenceDiagram
+      participant U as Unity (Client)
+      participant N as Notion (Server)
+      Note over U: 요청 객체에 URL, Header(PAT), Body 설정
+      Note over U: SendWebRequest 호출 및 DNS 조회
+      U->>N: TCP SYN
+      N-->>U: TCP SYN + ACK
+      U->>N: TCP ACK
+      Note over U,N: TCP 연결 수립 (3-Way Handshake)
+      U->>N: TLS 연결 설정 시작
+      N-->>U: TLS 연결 설정 완료
+      U->>N: HTTP POST 요청 (PAT + 검색 조건)
+      N->>N: PAT 및 접근 권한 검증
+      alt 인증 성공 및 요청 정상 처리
+          N->>N: 페이지 검색
+          N-->>U: HTTP 200 + JSON 응답
+      else 인증 또는 권한 검증 실패
+          N-->>U: HTTP 오류 응답 (예: 401, 403)
+      end
+      Note over U,N: 이후 API 요청에도 PAT을 함께 전달
+  ```
+
+
+<br>
+
+#### :white_check_mark:
+토큰 관리
 - 환경 변수란 무엇인가? 똑똑하면서도 어리버리한 컴퓨터를 위해서 미리 경로나 값 등을 지정해 둔 것을 환경 변수(env)라고 할 수 있다.
 - 로컬 환경 변수를 이용해서 관리하는 게?
 
