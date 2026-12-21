@@ -115,20 +115,46 @@ using (var request = UnityWebRequest.Post(NOTION_SEARCH_URL, query, "application
 
 <br>
 
-#### :white_check_mark: 왜 API 요청마다 3-Way Handshake를 수행하는가?
+#### :white_check_mark: 3-Way Handshake는 언제 수행되는가?
+
+
+
+<br>
+
+#### :white_check_mark: 10번의 Request를 보낼 때 <br> 10개의 UnityWebRequest 객체를 만들고 <br> 1번의 TCP 연결과 10번의 HTTP 요청과 PAT 검증이 일어난다.
+
+- 10번의 HTTP 요청에서 기존 연결을 계속 재사용할 수 있다면 TCP 연결은 한 번만 수립한다.
+
+  ```mermaid
+  flowchart TD
+      A["SendWebRequest()"] --> B{"재사용 가능한 TCP 연결이 있는가?"}
+      B -->|Yes| C["기존 연결 사용"]
+      B -->|No| D["새로운 TCP/TLS 연결 수립"]
+      C --> E["HTTP 요청 전송 (PAT 포함)"]
+      D --> E
+      E --> F["HTTP 응답 수신"]
+  ```
 
 - Notion API를 호출할 때마다 새로운 `UnityWebRequest` 객체를 만들고 `SendWebRequest()`를 호출한다.
-- TCP 연결이 유지되고 이를 재사용할 수 있다면 3-Way Handshake는 처음 연결할 때 한 번만 수행한다. 
-- 새로운 연결이 필요할 때 다시 수행하며, 이러한 연결 관리는 내부 네트워크 라이브러리가 담당한다.
+  - TCP 연결이 유지되고 이를 재사용할 수 있다면 3-Way Handshake는 처음 연결할 때 한 번만 수행한다. 
+  - 내부 구조에서 스킵되는 것.
 - PAT은 TCP 연결의 재사용 여부와 관계없이 HTTP 요청마다 Header에 포함해야 한다.
 - :airplane: [OSI 7계층 VS TCP/IP 4계층](../../2.%20Computer%20Science/Network.md#osi-7계층-vs-tcpip-4계층)
 
-<br><br>
+- 10개의 UnityWebRequest 객체를 만들기 때문에 메모리 최적화를 위해 using을 쓰는 것.
 
-#### :white_check_mark: 헤더의 의미
+<br>
 
-- `Content-Type: application/json`은 내가 보내는 본문의 형식이다. 받고 싶은 응답 형식은 `Accept: application/json`으로 알려줄 수 있다.
-- :airplane: [UnityWebRequest.Post 문서](https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/networking/unitywebrequest/post#poststring-string-string)
+#### :white_check_mark: 왜 귀찮게 HTTP 요청과 PAT 검증을 매 번 해야 하나
+
+- HTTP가 Stateless(무상태) 프로토콜이기 때문
+- 독립적인 연결이라고 생각하면 된다. 서로 독립이므로 매 번 인증이 필요한.
+
+> TCP 기반의 HTTP 통신에서는 TCP 연결이 수립되어야 HTTP 메시지를 주고받을 수 있습니다.
+
+<br>
+
+#### :white_check_mark: 회사에서 서버팀과 작업하던 패킷은 개념적으로 HTTP 요청 메시지와 비슷하다. <br> UnityWebRequest가 준비한 HTTP 요청 메시지가 통신 과정에서 여러 IP 패킷으로 나뉘어 전송될 수 있다.
 
 <br><br>
 
