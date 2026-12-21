@@ -91,16 +91,16 @@ using (var request = UnityWebRequest.Post(NOTION_SEARCH_URL, query, "application
 
 <br>
 
-#### #### :white_check_mark: 왜 3,4계층인 IP 와 TCP가 더 먼저가 아니지?
+#### :white_check_mark: 왜 3,4계층인 IP 와 TCP가 더 먼저가 아니지?
 
-> UnityWebRequest.Post()는 POST 방식의 요청 객체를 생성하는 메서드
+> UnityWebRequest.Post()는 POST 방식의 요청 객체를 생성하는 메서드 <br>
 > SetRequestHeader도 전송이 아닌 세팅
 
 > SendWebRequest가 OSI 1계층 ~ 7계층을 모두 담당.
 
 <br>
 
-#### :white_check_mark: API 요청마다 3-Way Handshake를 수행하는가?
+#### :white_check_mark: 왜 API 요청마다 3-Way Handshake를 수행하는가?
 
 - Notion API를 호출할 때마다 새로운 `UnityWebRequest` 객체를 만들고 `SendWebRequest()`를 호출한다.
 - TCP 연결이 유지되고 이를 재사용할 수 있다면 3-Way Handshake는 처음 연결할 때 한 번만 수행한다. 
