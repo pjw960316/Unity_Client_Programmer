@@ -35,7 +35,7 @@
 - 내가 접근할 수 있는 비공개 문서도 API로 읽을 수 있다.
   - 문서를 웹에 공개할 필요는 없다.
 
-<br><br>
+<br>
 
 #### :white_check_mark: PAT은 Windows 사용자 환경 변수에서 읽는다.
 
@@ -47,9 +47,8 @@
 
 ## :fireworks: Notion과의 연결 과정
 
-#### :white_check_mark: 경험
+#### :white_check_mark: 경험 -> 어렴풋 알고 있는 것
 
-- 어렴풋 알고 있는 것.
 - Notion Web Server에게 일단 정상 통신 (이게 네트워크 7계층?) 됐는지 확인 받음
 - 그리고 이제 PAT 인증 받으면 무한히 web과 통신한다고 생각했다. 세션이 끊기면
 - 요 부분을 내가 대학 때 배운 Network와 연결지으면 되겠다.
@@ -57,8 +56,6 @@
 <br>
 
 #### :white_check_mark: 실제 통신 흐름
-
-- HTTP/1.1 또는 HTTP/2로 새로운 연결을 수립하는 경우의 흐름이다.
 
   ```mermaid
   sequenceDiagram
@@ -126,19 +123,7 @@ using (var request = UnityWebRequest.Post(NOTION_SEARCH_URL, query, "application
 - PAT은 TCP 연결의 재사용 여부와 관계없이 HTTP 요청마다 Header에 포함해야 한다.
 - :airplane: [OSI 7계층 VS TCP/IP 4계층](../../2.%20Computer%20Science/Network.md#osi-7계층-vs-tcpip-4계층)
 
-
-<br>
-
 <br><br>
-
-## :sparkles: HTTP 요청의 Content-Type과 Accept
-
-#### :white_check_mark: 경험
-
-- 첫 번째 인자는 Notion의 어느 기능에 요청할지 정하는 주소라고 이해했다. 페이지 검색에서는 주소가 고정되어 있으니, 찾는 대상을 바꾸려면 두 번째 인자를 보면 된다.
-- 처음에는 세 번째 인자에 `application/json`을 쓰면 JSON 응답을 달라는 뜻이라고 생각했다.
-
-<br>
 
 #### :white_check_mark: 헤더의 의미
 
