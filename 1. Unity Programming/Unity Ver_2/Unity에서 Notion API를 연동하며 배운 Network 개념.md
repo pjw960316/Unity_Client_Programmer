@@ -46,8 +46,6 @@
   sequenceDiagram
       participant U as Unity (Client)
       participant N as Notion (Server)
-      Note over U: 요청 객체에 URL, Header(PAT), Body 설정
-      Note over U: SendWebRequest 호출 및 DNS 조회
       U->>N: TCP SYN
       N-->>U: TCP SYN + ACK
       U->>N: TCP ACK
@@ -68,7 +66,30 @@
 
 <br>
 
-#### :white_check_mark:
+#### :white_check_mark: OSI 3계층과 4계층을 코드로 확인
+
+~~~c#
+using (var request = UnityWebRequest.Post(NOTION_SEARCH_URL, query, "application/json"))
+{
+  request.timeout = 30;
+  
+  request.SetRequestHeader("Authorization", $"Bearer {_notionToken}");
+  request.SetRequestHeader("Notion-Version", "2026-03-11");
+  request.SetRequestHeader("Content-Type", "application/json");
+
+  var operation = request.SendWebRequest();
+
+  await UniTask.WaitUntil(() => operation.isDone, 
+    cancellationToken: Application.exitCancellationToken);
+
+  if (request.result != UnityWebRequest.Result.Success)
+  {
+    return null;
+  }
+~~~
+
+
+
 토큰 관리
 - 환경 변수란 무엇인가? 똑똑하면서도 어리버리한 컴퓨터를 위해서 미리 경로나 값 등을 지정해 둔 것을 환경 변수(env)라고 할 수 있다.
 - 로컬 환경 변수를 이용해서 관리하는 게?
@@ -80,13 +101,6 @@
 - PAT은 하나의 워크스페이스에 속하며, 발급한 사용자의 접근 권한을 사용한다. <br> 다시 말해, PAT이 있으면 내 노션에 접근 할 수 있다.
 - 내가 접근할 수 있는 비공개 문서도 API로 읽을 수 있다.
   - 문서를 웹에 공개할 필요는 없다.
-
-<br><br>
-
-## :sparkles: Unity와 Notion의 HTTP 통신
-
-- Notion API는 HTTPS 요청을 받고 JSON 형식으로 응답한다. Unity의 기본 기능인 `UnityWebRequest`로 요청할 수 있다.
-- SDK는 요청과 응답 처리를 편하게 해주는 라이브러리다. 이번 연습에서는 기존 프로젝트의 UniTask와 UnityWebRequest를 사용하여 PC에서 Notion 서버에 직접 요청한다.
 
 <br><br>
 
@@ -111,42 +125,6 @@
 
 - `Content-Type: application/json`은 내가 보내는 본문의 형식이다. 받고 싶은 응답 형식은 `Accept: application/json`으로 알려줄 수 있다.
 - :airplane: [UnityWebRequest.Post 문서](https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/networking/unitywebrequest/post#poststring-string-string)
-
-<br><br>
-
-## :sparkles: 부모 페이지와 자식 페이지는 같은 Page 타입이다
-
-#### :white_check_mark: 경험
-
-- 계획표가 `계획표 → 2026년 12월 → 12월 17일`처럼 여러 단계라서, 12월과 12월 17일을 같은 종류의 페이지로 봐도 되는지 궁금했다.
-- 확인해 보니 둘 다 `Page`다. 12월 페이지가 부모이고 12월 17일 페이지가 그 아래 자식이다.
-
-<br>
-
-#### :white_check_mark: API에서 확인하는 값
-
-- `object`는 객체 종류다. 두 페이지 모두 `page`이고, `id`는 페이지마다 다르다.
-- `parent`는 어디에 속하는지 나타낸다. 12월 17일 페이지의 `parent.page_id`는 12월 페이지의 ID다. 검색에서 같은 제목이 여럿 나오면 부모 ID를 확인해서 원하는 달의 페이지를 고를 수 있다.
-- :airplane: [Notion Page 객체](https://developers.notion.com/reference/page) · :airplane: [Notion Parent 객체](https://developers.notion.com/reference/parent-object)
-
-<br><br>
-
-## :sparkles: Unity에서 보낸 요청과 Notion의 검색 결과 확인하기
-
-#### :white_check_mark: 경험
-
-- Notion 페이지를 찾다가 결과가 100개씩 나와 원하는 페이지를 제대로 찾고 있는지 헷갈렸다.
-- 생각해 보니 Unity가 클라이언트로서 Notion 서버에 요청을 보내고 응답을 받는 흐름이었다. 예전에 적어둔 클라이언트·서버와 응용 계층 이야기가 이 요청으로 이어졌다. :airplane: [Network](../../2.%20Computer%20Science/Network.md) · :airplane: [Socket & Session](../../2.%20Computer%20Science/Network/Socket%20%26%20Session.md)
-
-<br>
-
-#### :white_check_mark: 요청과 응답에서 볼 것
-
-- 노트 화면을 여는 링크와 데이터를 요청하는 API 주소는 구분한다. 페이지 검색은 `POST /v1/search`로 요청한다.
-- `Authorization` 헤더에는 Bearer 토큰을, JSON 본문에는 찾을 제목인 `query`를 넣는다.
-- `query`는 제목을 검색하는 조건이다. 생략하면 해당 연결에 공유된 페이지 또는 데이터 소스를 조회한다. `filter`가 `page`이면 페이지만 반환한다.
-- `HTTP 200`은 요청이 성공했다는 뜻이다. 찾던 페이지는 `results`의 제목과 ID로 확인하고, 다음 결과가 있는지는 `has_more`로 확인한다.
-- :airplane: [Notion — Search by title](https://developers.notion.com/reference/post-search)
 
 <br><br>
 
