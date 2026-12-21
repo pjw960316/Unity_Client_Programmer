@@ -63,17 +63,18 @@
       Note over U,N: 이후 API 요청에도 PAT을 함께 전달
   ```
 
+<br><br>
 
-<br>
+## :fireworks: Notion과의 연결 과정 - 코드와 네트워크 지식으로 이해
 
-#### :white_check_mark: OSI 3계층과 4계층을 코드로 확인
+#### :white_check_mark: OSI 3계층과 4계층을 7계층을 코드로 확인
 
 ~~~c#
 using (var request = UnityWebRequest.Post(NOTION_SEARCH_URL, query, "application/json"))
 {
   request.timeout = 30;
   
-  request.SetRequestHeader("Authorization", $"Bearer {_notionToken}");
+  request.SetRequestHeader("Authorization", $"Bearer {_notionToken}"); // 얘가 PAT
   request.SetRequestHeader("Notion-Version", "2026-03-11");
   request.SetRequestHeader("Content-Type", "application/json");
 
@@ -88,7 +89,29 @@ using (var request = UnityWebRequest.Post(NOTION_SEARCH_URL, query, "application
   }
 ~~~
 
+<br>
 
+#### #### :white_check_mark: 왜 3,4계층인 IP 와 TCP가 더 먼저가 아니지?
+
+> UnityWebRequest.Post()는 POST 방식의 요청 객체를 생성하는 메서드
+> SetRequestHeader도 전송이 아닌 세팅
+
+> SendWebRequest가 OSI 1계층 ~ 7계층을 모두 담당.
+
+<br>
+
+#### :white_check_mark: API 요청마다 3-Way Handshake를 수행하는가?
+
+- Notion API를 호출할 때마다 새로운 `UnityWebRequest` 객체를 만들고 `SendWebRequest()`를 호출한다.
+- TCP 연결이 유지되고 이를 재사용할 수 있다면 3-Way Handshake는 처음 연결할 때 한 번만 수행한다. 
+- 새로운 연결이 필요할 때 다시 수행하며, 이러한 연결 관리는 내부 네트워크 라이브러리가 담당한다.
+- PAT은 TCP 연결의 재사용 여부와 관계없이 HTTP 요청마다 Header에 포함해야 한다.
+- :airplane: [OSI 7계층 VS TCP/IP 4계층](../../2.%20Computer%20Science/Network.md#osi-7계층-vs-tcpip-4계층)
+
+
+<br>
+
+<br><br>
 
 토큰 관리
 - 환경 변수란 무엇인가? 똑똑하면서도 어리버리한 컴퓨터를 위해서 미리 경로나 값 등을 지정해 둔 것을 환경 변수(env)라고 할 수 있다.
