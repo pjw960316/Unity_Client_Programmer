@@ -115,13 +115,7 @@ using (var request = UnityWebRequest.Post(NOTION_SEARCH_URL, query, "application
 
 <br>
 
-#### :white_check_mark: 3-Way Handshake는 언제 수행되는가?
-
-
-
-<br>
-
-#### :white_check_mark: 10번의 Request를 보낼 때 <br> 10개의 UnityWebRequest 객체를 만들고 <br> 1번의 TCP 연결과 10번의 HTTP 요청과 PAT 검증이 일어난다.
+#### :white_check_mark: 10번의 Request를 보낼 때 10개의 UnityWebRequest 객체를 만들고 <br> 1번의 TCP 연결과 10번의 HTTP 요청과 PAT 검증이 일어난다.
 
 - 10번의 HTTP 요청에서 기존 연결을 계속 재사용할 수 있다면 TCP 연결은 한 번만 수립한다.
 
@@ -138,10 +132,9 @@ using (var request = UnityWebRequest.Post(NOTION_SEARCH_URL, query, "application
 - Notion API를 호출할 때마다 새로운 `UnityWebRequest` 객체를 만들고 `SendWebRequest()`를 호출한다.
   - TCP 연결이 유지되고 이를 재사용할 수 있다면 3-Way Handshake는 처음 연결할 때 한 번만 수행한다. 
   - 내부 구조에서 스킵되는 것.
+  - 10개의 UnityWebRequest 객체를 만들기 때문에 메모리 최적화를 위해 using을 쓰는 것.
 - PAT은 TCP 연결의 재사용 여부와 관계없이 HTTP 요청마다 Header에 포함해야 한다.
 - :airplane: [OSI 7계층 VS TCP/IP 4계층](../../2.%20Computer%20Science/Network.md#osi-7계층-vs-tcpip-4계층)
-
-- 10개의 UnityWebRequest 객체를 만들기 때문에 메모리 최적화를 위해 using을 쓰는 것.
 
 <br>
 
@@ -155,6 +148,23 @@ using (var request = UnityWebRequest.Post(NOTION_SEARCH_URL, query, "application
 <br>
 
 #### :white_check_mark: 회사에서 서버팀과 작업하던 패킷은 개념적으로 HTTP 요청 메시지와 비슷하다. <br> UnityWebRequest가 준비한 HTTP 요청 메시지가 통신 과정에서 여러 IP 패킷으로 나뉘어 전송될 수 있다.
+
+<br><br>
+
+## :sparkles: 요청 실패 원인에 따른 예외 처리
+
+#### :white_check_mark: 경험
+
+- Codex에게 Notion 연동 구현을 맡겼을 때는 요청에 실패하면 `null`을 반환하는 처리만 있었다. <br>
+  TCP 연결 실패와 PAT 인증 실패의 차이를 공부하면서, 실패 원인을 구분하여 처리해야겠다고 느꼈다.
+
+<br>
+
+#### :white_check_mark: 실패 원인에 따른 처리
+
+- TCP 연결을 수립하지 못하면 `ConnectionError`가 발생할 수 있다. 이 경우 네트워크 연결 상태를 확인한다.
+- 연결에 성공한 뒤 잘못된 PAT을 전달하면 Notion 서버는 HTTP `401 Unauthorized` 응답을 반환하고, UnityWebRequest는 이를 `ProtocolError`로 분류한다. 이 경우 PAT의 유효성을 확인한다.
+- :airplane: [UnityWebRequest.Result](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Networking.UnityWebRequest.Result.html) · :airplane: [Notion API 오류 응답](https://developers.notion.com/guides/notion-api/quick-start)
 
 <br><br>
 
