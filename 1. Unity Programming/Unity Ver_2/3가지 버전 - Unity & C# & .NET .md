@@ -1,20 +1,3 @@
-## :sparkles: 같은 C#을 쓰는데 왜 서버팀은 새 문법을 먼저 쓸 수 있었을까?
-
-#### :white_check_mark: 경험
-- 회사에서 Unity를 쓰지 않는 서버팀은 최신 C#을 사용했고, 새로운 기술을 도입하는 속도도 빨랐다.<br>
-  같은 C#을 쓰는 우리 Unity 클라이언트팀은 새 문법을 바로 써 볼 수 없었다. 나는 그게 늘 아쉬웠다.
-- 당시에는 프로젝트의 Unity 버전을 한 번 올리는 것도 큰일이었다.<br>
-  지금은 혼자 만드는 ‘박지원 키우기’에서 최신 C#과 .NET을 써 보고 싶다.
-
-<br>
-
-#### :white_check_mark: C# 버전은 어디서 결정될까?
-- Unity를 쓰지 않는 .NET 프로젝트에서는 팀이 대상 .NET 버전과 SDK를 선택할 수 있다. 이 선택에 따라 기본 C# 버전도 달라진다.
-- Unity 프로젝트에서는 에디터가 게임 스크립트를 컴파일한다. 내가 설치한 Unity가 어떤 C# 문법과 .NET API를 지원하는지부터 확인해야 한다.
-- :airplane: [Microsoft의 대상 프레임워크와 기본 C# 버전](https://learn.microsoft.com/ko-kr/dotnet/csharp/language-reference/language-versioning)
-
-<br><br>
-
 ## :sparkles: Unity, C#, .NET은 각각 어디에서 관리할까?
 
 #### :white_check_mark: 박지원 키우기에서 확인한 세 가지 항목
