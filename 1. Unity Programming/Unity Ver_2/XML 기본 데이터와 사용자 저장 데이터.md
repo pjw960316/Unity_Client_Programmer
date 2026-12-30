@@ -1,5 +1,5 @@
 ## :fireworks: XML 기본 데이터와 사용자 저장 데이터
-- HabitGame의 `MyCharacterData.xml`을 통해 `Resources`와 `Application.persistentDataPath`의 역할을 구분한다.
+- 박지원 키우기의 `MyCharacterData.xml`을 통해 `Resources`와 `Application.persistentDataPath`의 역할을 구분한다.
 - XML은 같은 형식이어도 어느 경로에 있는지에 따라 책임이 달라진다.
 
 <br><br>
@@ -57,7 +57,7 @@ Resources XML의 MoneyPerSiestaMinute
 
 - Resources와 Persistent 사이에 자동 동기화는 없다.
 - Unity가 게임 종료 시 두 파일을 동기화해 주는 것도 아니다.
-- HabitGame에서는 코드가 사용자 데이터 변경 시 Persistent XML을 직접 Serialize한다.
+- 박지원 키우기에서는 코드가 사용자 데이터 변경 시 Persistent XML을 직접 Serialize한다.
 
 <br><br>
 
@@ -96,7 +96,7 @@ MyCharacterData
 ```
 
 - `MoneyPerRoutineSuccess`, `MoneyPerSiestaMinute`처럼 모든 사용자에게 같은 규칙을 적용할 값은 사용자 저장 XML에 넣지 않는다.
-- HabitGame에서는 현재 값의 개수와 프로젝트 규모를 고려하여 C#의 `public const`로 관리할 수 있다.
+- 박지원 키우기에서는 현재 값의 개수와 프로젝트 규모를 고려하여 C#의 `public const`로 관리할 수 있다.
 - 루틴 기록, 낮잠 기록, 누적 재화처럼 플레이 결과로 달라지는 값만 Persistent XML에 저장한다.
 
 <br><br>
