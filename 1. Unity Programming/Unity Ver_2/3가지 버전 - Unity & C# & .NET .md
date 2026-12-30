@@ -23,6 +23,8 @@
 #### :white_check_mark: 경험
 - 스마트폰 앱도 매일 최신 버전으로 업데이트한다. 
 - 새 기술을 빨리 써 보면서 안정성도 챙기고 싶다.
+- Unity 7을 쓰면 C# 14를 쓸 수 있고, CLR위에서 동작한다고 하더라.
+  - newtonsoft Json이 아닌 공식 microsoft의 Json!
 
 <br>
 
