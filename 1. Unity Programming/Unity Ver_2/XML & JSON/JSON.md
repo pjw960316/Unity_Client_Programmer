@@ -1,7 +1,7 @@
 ## :airplane: 예전에 공부한 JSON
 :airplane: [예전에 공부한 JSON](../../C%23%20Ver_1/Json.md)
 
-:airplane: [먼저 읽기 — Unity와 C# 그리고 .NET의 버전 관계](../Unity와%20C%23%20그리고%20.NET의%20버전%20관계.md)
+:airplane: [먼저 읽기 — Unity와 C# 그리고 .NET의 버전 관계](../3가지%20버전%20-%20Unity%20%26%20C%23%20%26%20.NET%20.md)
 
 <br><br>
 
